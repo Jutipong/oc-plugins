@@ -1,7 +1,7 @@
 # turn-stats
 
-Per-turn session meters as one **right-aligned line above the input prompt**
-(`session.composer.top`):
+Per-turn session meters as one inline line in the **prompt footer**
+(`prompt.footer.status`), after `go-usage`:
 
 ```text
 ⏱ 00:00 · ▤ 99% · ⚡  0t/s
@@ -37,8 +37,8 @@ Per-turn session meters as one **right-aligned line above the input prompt**
 - The line only shows the session it renders (the slot's `sessionID`); child
   sessions keep their own clocks and never leak into the parent's row.
 
-No commands, no storage, no network: this plugin owns the
-`session.composer.top` slot only.
+No commands, no storage, no network: this plugin owns one
+`prompt.footer.status` contribution only.
 
 ## Install
 
@@ -66,8 +66,8 @@ The script backs up `cli.json`, preserves other plugin entries, and writes:
 }
 ```
 
-Then reload OpenCode (`/reload`). The line appears above the prompt of every
-session (not on the home screen).
+Then reload OpenCode (`/reload`). The line appears in the prompt footer of every
+session (not on the home screen), after the other footer plugins.
 
 ## Options and environment
 
@@ -134,7 +134,7 @@ packaging and source hygiene. Must print `ALL TESTS PASSED (N assertions)`.
   provider's token counter (that only arrives when a step ends). Treat it as
   a relative indicator; the built-in assistant footer still shows the exact
   per-message average.
-- Right alignment relies on the host stacking slot content in a full-width
-  column: the row box stretches and `justifyContent: flex-end` pins the line
-  to the right edge. The slot receives no width, so the model keeps its own
-  45-cell cap.
+- The footer row is laid out by the host: the line renders as a plain `<text>`
+  with no box or alignment, and contributions sit in plugin load order (the
+  `plugins` array of `cli.json`). The slot receives no width, so the model
+  keeps its own 45-cell cap.

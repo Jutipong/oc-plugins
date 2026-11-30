@@ -22,7 +22,7 @@ footer**:
 
 No frame, no bars, no sidebar: this plugin owns the `prompt.footer.status` slot
 only. The live session meters (cache hit, output speed, turn time) live in the
-sibling `turn-stats` plugin, above the prompt.
+sibling `turn-stats` plugin, in the same footer row after this one.
 
 ## Design
 

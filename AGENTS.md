@@ -228,12 +228,13 @@ the ESP32-S3-AI repo's legacy "avatar" plugin v6; the board side lives there) �
 
 ## turn-stats specifics (CLI plugin, verified 2026-11-18 on OpenCode 2.2.5)
 
-- **Surface**: `context.ui.slot({ append: "session.composer.top", ... })` — one
-  line **right-aligned above the input prompt** (not in the prompt footer).
-  The slot receives reactive `{ sessionID }` only (**no `width`**); the host
-  stacks slot content in a full-width column, so the renderer wraps the line
-  in `<box flexDirection="row" justifyContent="flex-end">` and the model keeps
-  its own 45-cell cap. Entry `tui.ts` → `src/entry.tsx`
+- **Surface**: `context.ui.slot({ append: "prompt.footer.status", ... })` — one
+  inline line **in the prompt footer**, third in the row after `system-status`
+  and `go-usage` (footer contributions sit in plugin load order, i.e. the
+  `plugins` array of `cli.json`). The slot receives reactive
+  `{ sessionID, mode, showDetails }` (**no `width`**); the renderer is a plain
+  `<text>` with no box or alignment and the model keeps its own 45-cell cap.
+  Entry `tui.ts` → `src/entry.tsx`
   (`Plugin.define({ id: "turn-stats", ... })`). No commands, no storage, no
   network.
 - **Line**: `⏱ 00:45 · ▤ 87% · ⚡103t/s` — `⏱` turn wall-clock (`execution.
