@@ -50,7 +50,7 @@ export default Plugin.define({
 
     disposers.push(
       context.ui.slot({
-        append: "prompt.footer.status",
+        append: "session.composer.top",
         render: (slot) => (
           <PromptTurnStats
             context={context}

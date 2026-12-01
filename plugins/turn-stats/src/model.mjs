@@ -1,4 +1,4 @@
-// turn-stats — view state -> the prompt footer line.
+// turn-stats — view state -> the right-aligned line above the prompt.
 //
 // One short row: `⏱ 00:45 · ▤ 87% · ⚡103t/s` — the current/last turn time,
 // session cache hit and live output speed, with per-field tones and faint
@@ -134,7 +134,7 @@ function turnGroup(turn) {
 }
 
 /**
- * `prompt.footer.status` line.
+ * `session.composer.top` line.
  *
  * view: { speed, cache, turn }
  *   speed: live tokens/second while this session is generating, else null

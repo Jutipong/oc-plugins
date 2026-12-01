@@ -59,5 +59,5 @@ if (remove) {
   console.log(`Registered turn-stats in ${configPath}`)
   console.log(`  package: ${pluginUrl}`)
   console.log(`Backup: ${configPath}.bak`)
-  console.log("Reload OpenCode (/reload) — the line appears in the prompt footer of every session.")
+  console.log("Reload OpenCode (/reload) — the line appears right-aligned above the prompt in every session.")
 }

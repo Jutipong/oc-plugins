@@ -38,10 +38,10 @@ function toneColor(theme, tone, colorMode = "mole") {
   }
 }
 
-/** Single-line renderer for the prompt footer (no frame, no bars). */
+/** Single-line renderer for the row above the prompt (no frame, no bars). */
 export function LineText(props) {
   return (
-    <text fg={props.theme?.text?.base}>
+    <text fg={props.theme?.text?.base} wrapMode="none">
       <For each={props.line}>
         {(segment) => <span style={{ fg: toneColor(props.theme, segment.tone, props.colorMode) }}>{segment.text}</span>}
       </For>
@@ -50,12 +50,13 @@ export function LineText(props) {
 }
 
 /**
- * `prompt.footer.status` contribution: one inline line beside system-status
- * and go-usage.
+ * `session.composer.top` contribution: one line, right-aligned above the
+ * input prompt.
  *
- * The footer row is laid out by the host, so the line renders as a plain
- * `<text>` (no wrapping box, no alignment): contributions sit next to each
- * other in plugin load order.
+ * The slot passes only `sessionID` (no width). The host stacks slot content in
+ * a full-width column, so the row box stretches across the composer and
+ * `justifyContent` pins the line to the right edge; a narrow terminal clips
+ * the line from the model's width cap instead of shifting it.
  *
  * Follows the shared observables owned by the entry; the line itself is built
  * by the pure model so every state stays testable without OpenTUI.
@@ -84,5 +85,9 @@ export function PromptTurnStats(props) {
     }),
   )
 
-  return <LineText line={line()} theme={props.context.theme} colorMode={props.colorMode} />
+  return (
+    <box flexDirection="row" justifyContent="flex-end">
+      <LineText line={line()} theme={props.context.theme} colorMode={props.colorMode} />
+    </box>
+  )
 }
